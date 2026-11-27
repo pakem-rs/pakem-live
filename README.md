@@ -1,5 +1,9 @@
 # ⚡ Pakem Live (`pakem-live`)
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/pakem-rs/pakem/1.x/resources/images/logo.svg" alt="Pakem Framework Logo" width="120">
+</p>
+
 > **"Look like Laravel, Run at Rust Speed."**  
 > *Server-Driven Reactive Fullstack UI for Pakem Framework — Tulis Logika di Rust, Render di Blade, Nikmati Interaktivitas Setara SPA Tanpa Menulis JavaScript.*
 
