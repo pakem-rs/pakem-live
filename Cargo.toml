@@ -1,19 +1,19 @@
 [package]
-name = "lumina-live"
-version = "0.4.0"
-edition = "2021"
+name = "pakem-live"
+version = "1.0.5"
+edition = "2024"
 authors = ["Slamet Sugandi <packercyber@gmail.com>"]
-description = "Server-Driven Reactive UI for Lumina Framework (inspired by Laravel Livewire & Phoenix LiveView)"
+description = "Server-Driven Reactive UI for Pakem Framework (inspired by Laravel Livewire & Phoenix LiveView)"
 license = "MIT"
-repository = "https://github.com/lumina-java/lumina-live"
-homepage = "https://github.com/lumina-java/lumina-live"
+repository = "https://github.com/pakem-rs/pakem-live"
+homepage = "https://pakem.my.id"
 readme = "README.md"
-keywords = ["lumina", "livewire", "reactive", "server-driven-ui", "fullstack"]
+keywords = ["pakem", "livewire", "reactive", "server-driven-ui", "fullstack"]
 categories = ["web-programming::http-server", "gui"]
 
 [dependencies]
-lumina = { package = "lumina-framework", version = "0.4.0", git = "https://github.com/lumina-java/framework" }
-axum = { version = "0.7", features = ["macros", "ws"] }
+pakem = { version = "1.0.5" }
+axum = { version = "0.8", features = ["macros", "ws"] }
 tokio = { version = "1", features = ["full"] }
 futures = "0.3"
 serde = { version = "1", features = ["derive"] }

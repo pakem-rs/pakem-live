@@ -11,12 +11,13 @@ use axum::{
 use futures::{sink::SinkExt, stream::StreamExt};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use lumina::prelude::AppState;
-use lumina::core::error::AppError;
+use std::collections::HashMap;
+use pakem::prelude::AppState;
+use pakem::core::error::AppError;
 use crate::registry::LiveRegistry;
 use crate::snapshot::{LiveSnapshot, SnapshotManager};
 
-pub const LUMINA_LIVE_JS: &str = include_str!("assets/lumina-live.js");
+pub const PAKEM_LIVE_JS: &str = include_str!("assets/pakem-live.js");
 
 #[derive(Debug, Deserialize, Serialize)]
 pub struct LiveCallRequest {
@@ -26,6 +27,8 @@ pub struct LiveCallRequest {
     pub action: String,
     #[serde(default)]
     pub params: Vec<Value>,
+    #[serde(default)]
+    pub updates: HashMap<String, Value>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -37,9 +40,12 @@ pub struct LiveCallResponse {
 
 pub fn live_routes() -> Router<AppState> {
     Router::new()
-        .route("/_lumina/live/live.js", get(serve_live_js))
-        .route("/_lumina/live/call", post(call_action_handler))
-        .route("/_lumina/live/ws", get(live_ws_handler))
+        .route("/_pakem/live/live.js", get(serve_live_js))
+        .route("/_pakem/live/live.js", get(serve_live_js))
+        .route("/_pakem/live/call", post(call_action_handler))
+        .route("/_pakem/live/call", post(call_action_handler))
+        .route("/_pakem/live/ws", get(live_ws_handler))
+        .route("/_pakem/live/ws", get(live_ws_handler))
 }
 
 pub async fn serve_live_js() -> impl IntoResponse {
@@ -48,7 +54,7 @@ pub async fn serve_live_js() -> impl IntoResponse {
             (header::CONTENT_TYPE, "application/javascript; charset=utf-8"),
             (header::CACHE_CONTROL, "public, max-age=86400, immutable"),
         ],
-        LUMINA_LIVE_JS,
+        PAKEM_LIVE_JS,
     )
 }
 
@@ -77,14 +83,14 @@ async fn handle_live_socket(socket: WebSocket, state: AppState) {
                     match execute_live_call(&state, req).await {
                         Ok(response) => {
                             if let Ok(json_str) = serde_json::to_string(&response) {
-                                let _ = sender.send(Message::Text(json_str)).await;
+                                let _ = sender.send(Message::Text(json_str.into())).await;
                             }
                         }
                         Err(e) => {
                             let err_payload = serde_json::json!({
                                 "error": e.to_string()
                             });
-                            let _ = sender.send(Message::Text(err_payload.to_string())).await;
+                            let _ = sender.send(Message::Text(err_payload.to_string().into())).await;
                         }
                     }
                 }
@@ -116,19 +122,31 @@ pub async fn execute_live_call(
             AppError::NotFound(format!("Live Component '{}' belum terdaftar", req.name))
         })?;
 
-    let (new_state, html) = if req.action == "$set" && req.params.len() >= 2 {
-        let mut state_data = snapshot.data;
-        if let Some(prop_name) = req.params[0].as_str() {
-            if let Some(obj) = state_data.as_object_mut() {
-                obj.insert(prop_name.to_string(), req.params[1].clone());
+    let mut state_data = snapshot.data;
+
+    // Terapkan update deferred model yang dikirim bersama aksi (Livewire v3 standard)
+    if !req.updates.is_empty() {
+        if let Some(obj) = state_data.as_object_mut() {
+            for (k, v) in req.updates {
+                obj.insert(k, v);
+            }
+        }
+    }
+
+    let (new_state, html) = if req.action == "$set" {
+        if req.params.len() >= 2 {
+            if let Some(prop_name) = req.params[0].as_str() {
+                if let Some(obj) = state_data.as_object_mut() {
+                    obj.insert(prop_name.to_string(), req.params[1].clone());
+                }
             }
         }
         handler.render_initial(state_data, state.view.blade_engine())?
     } else if req.action == "$refresh" {
-        handler.render_initial(snapshot.data, state.view.blade_engine())?
+        handler.render_initial(state_data, state.view.blade_engine())?
     } else {
         handler
-            .call(snapshot.data, &req.action, req.params, state.view.blade_engine())
+            .call(state_data, &req.action, req.params, state.view.blade_engine())
             .await?
     };
 

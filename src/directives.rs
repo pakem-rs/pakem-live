@@ -1,18 +1,18 @@
 use regex::Regex;
-use lumina::core::blade::{BladeContext, BladeEngine};
+use pakem::core::blade::{BladeContext, BladeEngine};
 use crate::component::parse_blade_args_to_json;
 use crate::registry::LiveRegistry;
 use crate::snapshot::{LiveSnapshot, SnapshotManager};
 
 pub fn register_live_directives() {
-    // 1. Script injector: @kilatScripts, @luminaLive, @livewireScripts
+    // 1. Script injector: @kilatScripts, @pakemLive, @livewireScripts
     let script_handler = |_args: &str, _engine: &BladeEngine, _ctx: &BladeContext| -> String {
-        r#"<script src="/_lumina/live/live.js" defer></script>"#.to_string()
+        r#"<script src="/_pakem/live/live.js" defer></script>"#.to_string()
     };
 
-    lumina::core::blade::register_global_directive("kilatScripts", script_handler);
-    lumina::core::blade::register_global_directive("luminaLive", script_handler);
-    lumina::core::blade::register_global_directive("livewireScripts", script_handler);
+    pakem::core::blade::register_global_directive("kilatScripts", script_handler);
+    pakem::core::blade::register_global_directive("pakemLive", script_handler);
+    pakem::core::blade::register_global_directive("livewireScripts", script_handler);
 
     // 2. Component renderer: @kilat('name', args), @live('name', args), @livewire('name', args)
     let comp_handler = |args: &str, engine: &BladeEngine, _ctx: &BladeContext| -> String {
@@ -37,17 +37,17 @@ pub fn register_live_directives() {
                             id, name, sealed, id, name, sealed, html
                         )
                     }
-                    Err(e) => format!("<!-- Lumina Live Error: {} -->", e),
+                    Err(e) => format!("<!-- Pakem Live Error: {} -->", e),
                 }
             } else {
-                format!("<!-- Lumina Live Component '{}' not registered -->", name)
+                format!("<!-- Pakem Live Component '{}' not registered -->", name)
             }
         } else {
-            format!("<!-- Lumina Live Invalid Syntax: @live({}) -->", args)
+            format!("<!-- Pakem Live Invalid Syntax: @live({}) -->", args)
         }
     };
 
-    lumina::core::blade::register_global_directive("kilat", comp_handler);
-    lumina::core::blade::register_global_directive("live", comp_handler);
-    lumina::core::blade::register_global_directive("livewire", comp_handler);
+    pakem::core::blade::register_global_directive("kilat", comp_handler);
+    pakem::core::blade::register_global_directive("live", comp_handler);
+    pakem::core::blade::register_global_directive("livewire", comp_handler);
 }
