@@ -4,7 +4,7 @@
 > *Server-Driven Reactive Fullstack UI for Pakem Framework — Tulis Logika di Rust, Render di Blade, Nikmati Interaktivitas Setara SPA Tanpa Menulis JavaScript.*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/rust-2021%20edition-orange.svg)](https://www.rust-lang.org)
+[![Rust 2024](https://img.shields.io/badge/Rust-2024_Edition-orange.svg)](https://www.rust-lang.org)
 [![Pakem Framework](https://img.shields.io/badge/ecosystem-Pakem%20Framework-blue.svg)](https://github.com/pakem-rs/framework)
 
 ---
@@ -26,8 +26,8 @@ Tambahkan `pakem-live` ke dalam berkas `Cargo.toml` proyek Pakem Anda:
 
 ```toml
 [dependencies]
-pakem = { package = "pakem-framework", version = "0.4.0", git = "https://github.com/pakem-rs/framework" }
-pakem-live = { git = "https://github.com/pakem-rs/pakem-live" }
+pakem = "1.0.5"
+pakem-live = "1.0.5"
 ```
 
 ---
