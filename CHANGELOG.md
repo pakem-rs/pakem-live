@@ -11,4 +11,4 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 ### 🦀 Rust 2024 Edition & Axum 0.8 WebSocket
 - Migrasi manifest ke Rust 2024 Edition (`edition = "2024"`).
 - Upgrade dependensi `axum` ke `0.8.9` dengan integrasi WebSocket zero-copy `Utf8Bytes`.
-- Sinkronisasi dependensi ke `pakem` versi 1.0.5.
+- Sinkronisasi dependensi ke `pakem` versi 1.0.6.
