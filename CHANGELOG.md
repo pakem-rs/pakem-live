@@ -6,6 +6,14 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.0.6] - 2026-12-04
+
+### 🔗 Sinkronisasi Ekosistem `pakem v1.3.1`
+- Memperbarui dependensi `pakem` ke versi `1.3.1` untuk menyelaraskan seluruh ergonomi `Request`, `pakem-blade v1.1.4`, dan tuning middleware terbaru.
+- Verifikasi integrasi via `tests/live_test.rs`: 4/4 test lulus tanpa compiler warnings.
+
+---
+
 ## [1.0.5] - 2026-11-27
 
 ### 🦀 Rust 2024 Edition & Axum 0.8 WebSocket
