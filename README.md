@@ -30,8 +30,8 @@ Tambahkan `pakem-live` ke dalam berkas `Cargo.toml` proyek Pakem Anda:
 
 ```toml
 [dependencies]
-pakem = "1.0.5"
-pakem-live = "1.0.5"
+pakem = "1.3.1"
+pakem-live = "1.0.6"
 ```
 
 ---
